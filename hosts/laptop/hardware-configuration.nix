@@ -5,45 +5,52 @@
 
 {
   imports =
-    [ (modulesPath + "/profiles/qemu-guest.nix")
+    [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "ahci" "xhci_pci" "virtio_pci" "sr_mod" "virtio_blk" ];
+  boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "nvme" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/9b7e38ca-b0f5-418f-9d26-85d60b5a8263";
+    { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
       options = [ "subvol=@" "compress=zstd" "noatime" ];
     };
 
   fileSystems."/var/log" =
-    { device = "/dev/disk/by-uuid/9b7e38ca-b0f5-418f-9d26-85d60b5a8263";
+    { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
       options = [ "subvol=@log" "compress=zstd" "noatime" ];
     };
 
   fileSystems."/nix" =
-    { device = "/dev/disk/by-uuid/9b7e38ca-b0f5-418f-9d26-85d60b5a8263";
+    { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
       options = [ "subvol=@nix" "compress=zstd" "noatime" ];
     };
 
   fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/9b7e38ca-b0f5-418f-9d26-85d60b5a8263";
+    { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
       options = [ "subvol=@home" "compress=zstd" "noatime" ];
     };
 
+  fileSystems."/swap" =
+    { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
+      fsType = "btrfs";
+      options = [ "subvol=@swap" "noatime" ];
+    };
+
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/1818-9390";
+    { device = "/dev/disk/by-uuid/55E1-C334";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  swapDevices = [ ];
+  swapDevices = [ { device = "/swap/swapfile"; } ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

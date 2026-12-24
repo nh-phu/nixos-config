@@ -34,7 +34,7 @@
           modules = [
             disko.nixosModules.disko
             lanzaboote.nixosModules.lanzaboote
-            ./hosts/laptop/default.nix
+            ./hosts/laptop/configuration.nix
             home-manager.nixosModules.home-manager
             {
               home-manager = {

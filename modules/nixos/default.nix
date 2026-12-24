@@ -6,12 +6,13 @@
   # ---- System packages ----
   environment.systemPackages = with pkgs; [
     git curl wget ripgrep fd btop pciutils usbutils
-    tree gnumake unzip tree-sitter gcc sbctl
+    tree gnumake unzip tree-sitter gcc sbctl neovim
     p7zip btrfs-progs dosfstools exfatprogs ntfs3g gptfdisk parted gparted
     dmidecode ethtool inxi hwinfo smartmontools lshw chntpw mtools
     dnsmasq iptables net-tools wakeonlan wireguard-tools bind inetutils
     wayland-utils wev wtype wl-clipboard
     evtest brightnessctl acpi libva-utils vulkan-tools mesa-demos
+    efibootmgr
     # qemu_full
   ];
   fonts.packages = with pkgs; [
@@ -35,12 +36,26 @@
   # ---- Boot ----
   boot.loader = {
     systemd-boot = {
-      enable = true;
+      enable = false;
       configurationLimit = 10;
+    };
+    limine = {
+      enable = true;
+      efiSupport = true;
+      maxGenerations = 10;
+      secureBoot.enable = true;
+
+      extraEntries = ''
+        /Windows 11
+            protocol: efi_chainload
+            image_path: guid(2e1649f9-653a-4e4a-a834-f2fa94a53ae7):/EFI/Microsoft/Boot/bootmgfw.efi
+      '';
     };
     timeout = 10;
     efi.canTouchEfiVariables = true;
   };
+  boot.resumeDevice = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
+  boot.kernelParams = [ "resume_offset=533760" ];
   boot.plymouth.enable = true;
 
   # ---- Secure Boot (Lanzaboote) ----
@@ -49,10 +64,10 @@
   #      sudo sbctl enroll-keys --microsoft   # (on hardware / OVMF with Secure Boot in Setup Mode)
   # 2. Set `systemd-boot.enable = false;` above, uncomment `boot.lanzaboote` below,
   #    and run `sudo nixos-rebuild switch --flake .#laptop`:
-  # boot.lanzaboote = {
-  #   enable = true;
-  #   pkiBundle = "/var/lib/sbctl";
-  # };
+  boot.lanzaboote = {
+    enable = false;
+    pkiBundle = "/var/lib/sbctl";
+  };
 
   # ---- Networking ----
   networking.networkmanager.enable = true;
@@ -125,6 +140,8 @@
   # ---- Plasma 6 + SDDM + audio + Vietnamese input ----
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
+  security.polkit.enable = true;
+  security.polkit.enablePkexecWrapper = true; # GUI apps elevate via pkexec; off by default since nixpkgs 26.11
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -150,24 +167,24 @@
   # environment.systemPackages = with pkgs; [ wl-clipboard grim slurp ];
 
   # ---- NVIDIA (RTX 2050) + Intel iGPU, PRIME offload ----
-  # hardware.graphics = {
-  #   enable = true;
-  #   enable32Bit = true;
-  #   extraPackages = with pkgs; [ intel-media-driver vpl-gpu-rt nvidia-vaapi-driver ];
-  # };
-  # services.xserver.videoDrivers = [ "nvidia" ];
-  # hardware.nvidia = {
-  #   open = true;
-  #   modesetting.enable = true;
-  #   powerManagement.enable = true;
-  #   powerManagement.finegrained = true;
-  #   nvidiaSettings = true;
-  #   prime = {
-  #     offload.enable = true;
-  #     offload.enableOffloadCmd = true;
-  #     # Verify with: lspci | grep -E "VGA|3D"
-  #     intelBusId = "PCI:0:2:0";
-  #     nvidiaBusId = "PCI:1:0:0";
-  #   };
-  # };
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+    extraPackages = with pkgs; [ intel-media-driver vpl-gpu-rt nvidia-vaapi-driver ];
+  };
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    powerManagement.finegrained = true;
+    nvidiaSettings = true;
+    prime = {
+      offload.enable = true;
+      offload.enableOffloadCmd = true;
+      # Verify with: lspci | grep -E "VGA|3D"
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
 }

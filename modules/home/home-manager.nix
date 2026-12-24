@@ -8,8 +8,8 @@
     # Existing tools
     urlscan w3m zathura imv xdg-utils htop jq ripgrep watch
     firefox playerctl tree-sitter fzf codespell nixd nixfmt
-    fastfetch
-    # vscode
+    fastfetch gearlever
+    vscode claude-code antigravity
 
     # CLI & system utilities (replicated from Arch)
     aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
@@ -33,7 +33,7 @@
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
     ghostty gimp irssi kiwix komikku krita libreoffice localsend
     mpc mpd mpv newsboat nicotine-plus obsidian
-    picard postman protonvpn-gui qbittorrent qutebrowser rmpc spotify
+    picard postman proton-vpn qbittorrent qutebrowser rmpc spotify
     tauon thunderbird vlc zim
     # emacs-pgtk lutris mangohud wine winetricks
 
@@ -45,9 +45,9 @@
     kdePackages.filelight
     kdePackages.gwenview
     kdePackages.isoimagewriter
-    # kdePackages.kate
     kdePackages.kcalc
     kdePackages.kcharselect
+    kdePackages.ksshaskpass
     kdePackages.kclock
     kdePackages.kcolorchooser
     kdePackages.kdeconnect-kde
@@ -92,7 +92,7 @@
     XDG_CACHE_HOME = "$HOME/.cache";
     XDG_DATA_HOME = "$HOME/.local/share";
     XDG_STATE_HOME = "$HOME/.local/state";
-    SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/ssh-agent.socket";
+    SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/ssh-agent";
 
     # Tool-Specific Homes
     GRADLE_USER_HOME = "$XDG_DATA_HOME/gradle";
@@ -129,10 +129,16 @@
     };
   };
 
-  # programs.kitty.enable = true;
   programs.fish = {
     enable = true;
     interactiveShellInit = builtins.readFile ./dotfiles/fish/config.fish;
+  };
+
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-pipewire-audio-capture
+    ];
   };
 
   services.ssh-agent.enable = true;
