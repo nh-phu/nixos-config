@@ -1,0 +1,110 @@
+{ pkgs, ... }: {
+
+  # ---- System packages ----
+  environment.systemPackages = with pkgs; [
+    git curl wget ripgrep fd btop pciutils usbutils
+    tree gnumake unzip tree-sitter gcc
+    # proton-vpn: check the name with `nix search nixpkgs proton`
+  ];
+  fonts.packages = with pkgs; [
+    noto-fonts 
+    noto-fonts-color-emoji
+    fira-code
+    nerd-fonts.fira-code
+  ];
+
+  # ---- Boot ----
+  boot.loader = {
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 10;
+    };
+    timeout = 10;
+    efi.canTouchEfiVariables = true;
+  };
+  boot.plymouth.enable = true;
+
+  # ---- Networking ----
+  networking.networkmanager.enable = true;
+  networking.firewall.enable = true;
+
+  # ---- Users & shell ----
+  programs.fish.enable = true;
+  users.users.puchan = {
+    isNormalUser = true;
+    shell = pkgs.fish;
+    extraGroups = [ "wheel" "networkmanager" "docker" "libvirtd" "video" ];
+  };
+
+  # ---- Nix ----
+  nixpkgs.config.allowUnfree = true;
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+  };
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+  programs.nix-ld.enable = true;
+
+  # ---- Security ----
+  security.sudo.wheelNeedsPassword = true;
+  security.rtkit.enable = true;
+
+  # ---- Services ----
+  services.openssh.enable = true;
+  virtualisation.docker.enable = true;
+  virtualisation.libvirtd.enable = true;
+  hardware.bluetooth.enable = true;
+
+  # ---- Plasma 6 + SDDM + audio + Vietnamese input ----
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.plasma-login-manager.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
+  };
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5 = {
+      waylandFrontend = true;
+      addons = with pkgs; [ fcitx5-bamboo fcitx5-gtk qt6Packages.fcitx5-configtool ];
+    };
+  };
+
+  # ---- Hyprland ----
+  # programs.hyprland = {
+  #   enable = true;
+  #   withUWSM = true;
+  #   xwayland.enable = true;
+  # };
+  # environment.sessionVariables.NIXOS_OZONE_WL = "1";
+  # environment.systemPackages = with pkgs; [ wl-clipboard grim slurp ];
+
+  # ---- NVIDIA (RTX 2050) + Intel iGPU, PRIME offload ----
+  # hardware.graphics = {
+  #   enable = true;
+  #   enable32Bit = true;
+  #   extraPackages = with pkgs; [ intel-media-driver vpl-gpu-rt nvidia-vaapi-driver ];
+  # };
+  # services.xserver.videoDrivers = [ "nvidia" ];
+  # hardware.nvidia = {
+  #   open = true;
+  #   modesetting.enable = true;
+  #   powerManagement.enable = true;
+  #   powerManagement.finegrained = true;
+  #   nvidiaSettings = true;
+  #   prime = {
+  #     offload.enable = true;
+  #     offload.enableOffloadCmd = true;
+  #     # Verify with: lspci | grep -E "VGA|3D"
+  #     intelBusId = "PCI:0:2:0";
+  #     nvidiaBusId = "PCI:1:0:0";
+  #   };
+  # };
+}
