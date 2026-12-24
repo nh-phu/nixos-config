@@ -13,7 +13,6 @@
     wayland-utils wev wtype wl-clipboard
     evtest brightnessctl acpi libva-utils vulkan-tools mesa-demos
     # qemu_full
-    # proton-vpn: check the name with `nix search nixpkgs proton`
   ];
   fonts.packages = with pkgs; [
     noto-fonts
@@ -48,8 +47,8 @@
   # 1. Rebuild once first to get `sbctl`, then run:
   #      sudo sbctl create-keys
   #      sudo sbctl enroll-keys --microsoft   # (on hardware / OVMF with Secure Boot in Setup Mode)
-  # 2. Uncomment the block below and run `sudo nixos-rebuild switch --flake .#laptop`:
-  # boot.loader.systemd-boot.enable = lib.mkForce false;
+  # 2. Set `systemd-boot.enable = false;` above, uncomment `boot.lanzaboote` below,
+  #    and run `sudo nixos-rebuild switch --flake .#laptop`:
   # boot.lanzaboote = {
   #   enable = true;
   #   pkiBundle = "/var/lib/sbctl";
@@ -92,6 +91,15 @@
 
   # ---- Services ----
   services.openssh.enable = true;
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main = {
+        capslock = "overload(control, esc)";
+      };
+    };
+  };
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";

@@ -15,7 +15,7 @@
     aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
     cloudflared cowsay dateutils diffstat djvulibre dua duf eza
     fclones fortune grc highlight imagemagick inotify-tools
-    lazydocker lazygit mediainfo nmap ouch p7zip pamixer poppler-utils
+    docker-compose lazydocker lazygit mediainfo nmap ouch p7zip pamixer poppler-utils
     qrencode rsync sl sshfs tealdeer tmux trash-cli unrar unzip
     whois yt-dlp zip
 
@@ -31,10 +31,10 @@
 
     # Desktop, media, productivity & gaming
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
-    ghostty gimp irssi kiwix krita libreoffice localsend
+    ghostty gimp irssi kiwix komikku krita libreoffice localsend
     mpc mpd mpv newsboat nicotine-plus obsidian
-    picard postman qbittorrent qutebrowser spotify thunderbird vlc
-    zim
+    picard postman protonvpn-gui qbittorrent qutebrowser rmpc spotify
+    tauon thunderbird vlc zim
     # emacs-pgtk lutris mangohud wine winetricks
 
     # KDE meta equivalents (kde-graphics-meta, kde-system-meta, kde-utilities-meta + extras)
