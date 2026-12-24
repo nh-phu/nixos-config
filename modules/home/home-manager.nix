@@ -11,29 +11,29 @@
     fastfetch gearlever
     vscode claude-code antigravity-ide
 
-    # CLI & system utilities (replicated from Arch)
+    # CLI & system utilities
     aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
-    cloudflared cowsay dateutils diffstat djvulibre dua duf eza
+    cloudflared cowsay dateutils diffstat djvulibre dua duf
     fclones fortune grc highlight imagemagick inotify-tools
     docker-compose lazydocker lazygit mediainfo nmap ouch p7zip pamixer poppler-utils
-    qrencode rsync sl sshfs tealdeer tmux trash-cli unrar unzip
+    qrencode rsync sl sshfs tmux trash-cli unrar unzip
     whois yt-dlp zip cloudflare-warp
 
     # Dev tools, compilers & LSPs
-    actionlint bash-language-server bear biber bun ccache clang
+    actionlint bash-language-server bear bun ccache clang
     clang-tools cmake cppcheck cscope ctags doxygen entr gdb gh
     git-lfs go gopls graphviz hyperfine jdk21
     llvm lua-language-server luarocks maven mercurial meson mold
     nasm ninja nodejs pkg-config pyright python3 ruff rustup sccache
     stylua subversion tectonic texlab
     uv valgrind yaml-language-server zig
-    intellij-idea texlive.combined.scheme-medium
+    intellij-idea texliveFull
 
     # Desktop, media, productivity & gaming
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
     ghostty gimp irssi kiwix komikku krita libreoffice localsend
     mpc mpd mpv newsboat nicotine-plus obsidian
-    picard postman qbittorrent qutebrowser rmpc spotify
+    picard bruno bruno-cli qbittorrent qutebrowser rmpc spotify
     tauon thunderbird vlc zim
     # emacs-pgtk proton-vpn 
     lutris mangohud wine winetricks
@@ -54,7 +54,6 @@
     kdePackages.kdeconnect-kde
     kdePackages.kdegraphics-thumbnailers
     kdePackages.kdialog
-    kdePackages.kfind
     kdePackages.kgpg
     kdePackages.khelpcenter
     kdePackages.kio-admin
@@ -63,7 +62,6 @@
     kdePackages.konsole
     kdePackages.krdc
     kdePackages.krfb
-    kdePackages.kruler
     kdePackages.ksystemlog
     kdePackages.ktimer
     kdePackages.kwalletmanager
@@ -102,6 +100,9 @@
     RUSTUP_HOME = "$XDG_DATA_HOME/rustup";
     W3M_DIR = "$XDG_STATE_HOME/w3m";
     MPD_HOST = "$XDG_RUNTIME_DIR/mpd/socket";
+    SSH_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+    GIT_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
+    SSH_ASKPASS_REQUIRE = "prefer";
   };
 
   home.sessionPath = [
@@ -143,6 +144,21 @@
       obs-gstreamer
       obs-wayland-hotkeys
     ];
+  };
+
+  programs.tealdeer = {
+    enable = true;
+    enableAutoUpdates = true; 
+    settings = {
+      display = {
+        compact = false;
+        use_pager = true;
+      };
+      updates = {
+        auto_update = true;
+        auto_update_interval_hours = 720;
+      };
+    };
   };
 
   services.ssh-agent.enable = true;
