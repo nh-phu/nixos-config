@@ -135,6 +135,7 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
    rsync -avP \
      /mnt/backup/puchan/.ssh /mnt/backup/puchan/.gnupg \
      /mnt/backup/puchan/.my_pwds.gpg /mnt/backup/puchan/.aws \
+     /mnt/backup/puchan/.claude /mnt/backup/puchan/.claude.json \
      /mnt/backup/puchan/.mozilla /mnt/backup/puchan/.thunderbird \
      /mnt/backup/puchan/Documents /mnt/backup/puchan/Downloads \
      /mnt/backup/puchan/Music /mnt/backup/puchan/Videos \
@@ -159,6 +160,12 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
    # Dual-boot Windows Bluetooth keys
    sudo cp -a /mnt/backup/system/bluetooth/* /var/lib/bluetooth/
    sudo systemctl restart bluetooth
+
+   # Saved Wi-Fi connections (must be root-owned, mode 600)
+   sudo cp -a /mnt/backup/etc/system-connections/* /etc/NetworkManager/system-connections/
+   sudo chown root:root /etc/NetworkManager/system-connections/*
+   sudo chmod 600 /etc/NetworkManager/system-connections/*
+   sudo systemctl restart NetworkManager
    ```
 2. **Re-enable `8hours.nix`** (if disabled during install):
    ```fish
@@ -166,10 +173,12 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
    # Uncomment ./8hours.nix in modules/nixos/default.nix, then rebuild
    ```
 3. **Enable Secure Boot (`lanzaboote`):**
-   ```fish
-   sudo sbctl create-keys
-   sudo sbctl enroll-keys --microsoft
-   ```
+   - Restore your existing `sbctl` keys from backup (skips needing to re-create/re-enroll keys in BIOS):
+     ```fish
+     sudo mkdir -p /var/lib/sbctl
+     sudo cp -a /mnt/backup/system/sbctl/* /var/lib/sbctl/
+     ```
+   - *(Only if you didn't restore `/var/lib/sbctl`: run `sudo sbctl create-keys` and `sudo sbctl enroll-keys --microsoft`.)*
    - In `modules/nixos/default.nix`, set `boot.loader.systemd-boot.enable = false;` and uncomment `boot.lanzaboote`.
    - Rebuild & verify:
      ```fish
