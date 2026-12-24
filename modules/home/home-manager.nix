@@ -8,22 +8,70 @@
     # Existing tools
     urlscan w3m zathura imv xdg-utils htop jq ripgrep watch
     firefox playerctl tree-sitter fzf codespell nixd nixfmt
-    vscode fastfetch
+    fastfetch
+    # vscode
 
-    # CLI & dev utilities (replicated from Arch)
-    bat eza dua duf lazygit lazydocker gh tmux entr hyperfine
-    tealdeer ouch rsync sshfs nmap yt-dlp qrencode
-    bear gdb valgrind pkg-config cmake clang-tools
+    # CLI & system utilities (replicated from Arch)
+    aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
+    cloudflared cowsay dateutils diffstat djvulibre dua duf eza
+    fclones fortune grc highlight imagemagick inotify-tools
+    lazydocker lazygit mediainfo nmap ouch p7zip pamixer poppler-utils
+    qrencode rsync sl sshfs tealdeer tmux trash-cli unrar unzip
+    whois yt-dlp zip
 
-    # Language toolchains & LSPs
-    python3 uv ruff pyright
-    rustup
-    jdk21 maven
+    # Dev tools, compilers & LSPs
+    actionlint bash-language-server bear biber bun ccache clang
+    clang-tools cmake cppcheck cscope ctags doxygen entr gdb gh
+    git-lfs go gopls graphviz hyperfine jdk21
+    llvm lua-language-server luarocks maven mercurial meson mold
+    nasm ninja nodejs pkg-config pyright python3 ruff rustup sccache
+    stylua subversion tectonic texlab
+    uv valgrind yaml-language-server zig
+    # jetbrains.idea-community texlive.combined.scheme-medium
 
-    # Desktop & KDE apps
-    ghostty chromium obsidian thunderbird discord mpv vlc
-    gimp krita libreoffice qbittorrent dbeaver-bin
-    postman localsend kdePackages.kdeconnect-kde
+    # Desktop, media, productivity & gaming
+    ani-cli calcurse chromium dbeaver-bin discord easyeffects
+    ghostty gimp irssi kiwix krita libreoffice localsend
+    mpc mpd mpv newsboat nicotine-plus obsidian
+    picard postman qbittorrent qutebrowser spotify thunderbird vlc
+    zim
+    # emacs-pgtk lutris mangohud wine winetricks
+
+    # KDE meta equivalents (kde-graphics-meta, kde-system-meta, kde-utilities-meta + extras)
+    kdePackages.ark
+    kdePackages.dolphin
+    kdePackages.dolphin-plugins
+    kdePackages.ffmpegthumbs
+    kdePackages.filelight
+    kdePackages.gwenview
+    kdePackages.isoimagewriter
+    # kdePackages.kate
+    kdePackages.kcalc
+    kdePackages.kcharselect
+    kdePackages.kclock
+    kdePackages.kcolorchooser
+    kdePackages.kdeconnect-kde
+    kdePackages.kdegraphics-thumbnailers
+    kdePackages.kdialog
+    kdePackages.kfind
+    kdePackages.kgpg
+    kdePackages.khelpcenter
+    kdePackages.kio-admin
+    kdePackages.kjournald
+    kdePackages.kolourpaint
+    kdePackages.konsole
+    kdePackages.krdc
+    kdePackages.krfb
+    kdePackages.kruler
+    kdePackages.ksystemlog
+    kdePackages.ktimer
+    kdePackages.kwalletmanager
+    kdePackages.okular
+    kdePackages.partitionmanager
+    kdePackages.skanlite
+    kdePackages.skanpage
+    kdePackages.svgpart
+    kdePackages.sweeper
   ];
 
   home.sessionVariables = {
@@ -81,7 +129,7 @@
     };
   };
 
-  programs.kitty.enable = true;
+  # programs.kitty.enable = true;
   programs.fish = {
     enable = true;
     interactiveShellInit = builtins.readFile ./dotfiles/fish/config.fish;

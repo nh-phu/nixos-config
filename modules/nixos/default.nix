@@ -7,16 +7,31 @@
   environment.systemPackages = with pkgs; [
     git curl wget ripgrep fd btop pciutils usbutils
     tree gnumake unzip tree-sitter gcc
+    p7zip btrfs-progs dosfstools exfatprogs ntfs3g gptfdisk parted gparted
+    dmidecode ethtool inxi hwinfo smartmontools lshw chntpw mtools
+    dnsmasq iptables net-tools wakeonlan wireguard-tools bind inetutils
+    wayland-utils wev wtype wl-clipboard
+    evtest brightnessctl acpi libva-utils vulkan-tools mesa-demos
+    # qemu_full
     # proton-vpn: check the name with `nix search nixpkgs proton`
   ];
   fonts.packages = with pkgs; [
     noto-fonts
+    noto-fonts-cjk
     noto-fonts-color-emoji
     fira-code
     nerd-fonts.fira-code
     nerd-fonts.jetbrains-mono
     nerd-fonts.iosevka
     nerd-fonts.hack
+    nerd-fonts.caskaydia-mono
+    nerd-fonts.noto
+    nerd-fonts.symbols-only
+    iosevka
+    dejavu_fonts
+    liberation_ttf
+    font-awesome
+    gyre-fonts
   ];
 
   # ---- Boot ----
@@ -74,6 +89,13 @@
   };
   virtualisation.docker.enable = true;
   virtualisation.libvirtd.enable = true;
+  # programs.virt-manager.enable = true;
+  programs.wireshark.enable = true;
+  # programs.steam.enable = true;
+  # programs.gamemode.enable = true;
+  services.thermald.enable = true;
+  services.fwupd.enable = true;
+  services.fprintd.enable = true;
   hardware.bluetooth.enable = true;
   hardware.uinput.enable = true;
 
