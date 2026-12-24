@@ -2,8 +2,9 @@
 IMAPAccount phu
 Host imap.gmail.com
 User nguynhaiphu@gmail.com
-PassCmd "~/.config/neomutt/oauth2/mutt_oauth2.py ~/.config/neomutt/oauth/gmail-token"
-AuthMechs XOAUTH2
+PassCmd "gpg -dq ~/Mail/phu/pass.gpg"
+# PassCmd "~/.config/neomutt/oauth2/mutt_oauth2.py ~/.config/neomutt/oauth/gmail-token"
+AuthMechs PLAIN
 TLSType IMAPS
 
 IMAPStore phu-remote

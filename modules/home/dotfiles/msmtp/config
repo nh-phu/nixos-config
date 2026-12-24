@@ -11,7 +11,7 @@ port           587
 tls_starttls   on
 from           nguynhaiphu@gmail.com
 user           nguynhaiphu
-passwordeval "gpg --no-tty -q -d ~/Mail/phu/pass.gpg"
+passwordeval   "gpg --no-tty -q -d ~/Mail/phu/pass.gpg"
 
 # work Gmail
 account        workmail
@@ -20,7 +20,7 @@ port           587
 tls_starttls   on
 from           nguyenhaiphu06@gmail.com
 user           nguyenhaiphu06
-passwordeval "gpg --no-tty -q -d ~/Mail/phu06/.pass06.gpg"
+passwordeval   "gpg --no-tty -q -d ~/Mail/phu06/.pass06.gpg"
 
 # Set a default account
 account default: gmail

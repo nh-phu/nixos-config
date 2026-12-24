@@ -1,4 +1,4 @@
-{ pkgs, pkgsUnstable, ... }: {
+{ pkgs, ... }: {
   home.username = "puchan";
   home.homeDirectory = "/home/puchan";
   home.stateVersion = "26.11";
@@ -164,21 +164,25 @@
   services.ssh-agent.enable = true;
   programs.ssh = {
     enable = true;
-    matchBlocks = {
-      "*" = {
-        addKeysToAgent = "yes";
+    enableDefaultConfig = false;
+    settings = {
+      "ssh.puchan.me" = {
+        ProxyCommand = "${pkgs.cloudflared}/bin/cloudflared access ssh --hostname %h";
       };
       "github" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/id_ed25519";
-        identitiesOnly =true;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/id_ed25519";
+        IdentitiesOnly = "yes";
       };
       "github-8seneca" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/8seneca";
-        identitiesOnly =true;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/8seneca";
+        IdentitiesOnly = "yes";
+      };
+      "*" = {
+        AddKeysToAgent = "yes";
       };
     };
   };
@@ -219,6 +223,62 @@
 
   programs.msmtp = {
     enable = true;
+  };
+  accounts.email = {
+      maildirBasePath = "Mail";
+
+      accounts = {
+        gmail = {
+          primary = true;
+          address = "nguynhaiphu@gmail.com";
+          userName = "nguynhaiphu";
+          realName = "Nguyen Hai Phu";
+          passwordCommand = "${pkgs.gnupg}/bin/gpg --no-tty -q -d ~/Mail/phu/pass.gpg";
+
+          smtp = {
+            host = "smtp.gmail.com";
+            port = 587;
+            tls = {
+              enable = true;
+              useStartTls = true;
+            };
+          };
+
+          msmtp = {
+            enable = true;
+            extraConfig = {
+              auth = "on";
+              tls_trust_file = "/etc/ssl/certs/ca-certificates.crt";
+              logfile = "~/.msmtp.log";
+            };
+          };
+        };
+
+        workmail = {
+          address = "nguyenhaiphu06@gmail.com";
+          userName = "nguyenhaiphu06";
+          realName = "Nguyen Hai Phu";
+          passwordCommand = "${pkgs.gnupg}/bin/gpg --no-tty -q -d ~/Mail/phu06/.pass06.gpg";
+
+          smtp = {
+            host = "smtp.gmail.com";
+            port = 587;
+            tls = {
+              enable = true;
+              useStartTls = true;
+            };
+          };
+
+          msmtp = {
+            enable = true;
+            extraConfig = {
+              auth = "on";
+              tls_trust_file = "/etc/ssl/certs/ca-certificates.crt";
+              logfile = "~/.msmtp.log";
+          };
+        };
+      };
+    };
   };
 
   # Lua config: shipped as-is. The compositor comes from modules/nixos/hyprland.nix.
