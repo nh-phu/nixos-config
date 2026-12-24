@@ -164,7 +164,23 @@
   services.ssh-agent.enable = true;
   programs.ssh = {
     enable = true;
-    extraConfig = "AddKeysToAgent yes";
+    matchBlocks = {
+      "*" = {
+        addKeysToAgent = "yes";
+      };
+      "github" = {
+        hostname = "github.com";
+        user = "git";
+        identityFile = "~/.ssh/id_ed25519";
+        identitiesOnly =true;
+      };
+      "github-8seneca" = {
+        hostname = "github.com";
+        user = "git";
+        identityFile = "~/.ssh/8seneca";
+        identitiesOnly =true;
+      };
+    };
   };
 
   programs.gpg.enable = true;
