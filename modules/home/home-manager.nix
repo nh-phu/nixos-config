@@ -44,7 +44,6 @@
     XDG_CACHE_HOME = "$HOME/.cache";
     XDG_DATA_HOME = "$HOME/.local/share";
     XDG_STATE_HOME = "$HOME/.local/state";
-    XDG_CONFIG_DIRS = "/etc/xdg";
     SSH_AUTH_SOCK = "$XDG_RUNTIME_DIR/ssh-agent.socket";
 
     # Tool-Specific Homes
@@ -83,6 +82,10 @@
   };
 
   programs.kitty.enable = true;
+  programs.fish = {
+    enable = true;
+    interactiveShellInit = builtins.readFile ./dotfiles/fish/config.fish;
+  };
 
   services.ssh-agent.enable = true;
   programs.ssh = {
@@ -103,7 +106,6 @@
   };
 
   xdg.configFile = {
-    "fish/config.fish".source = ./dotfiles/fish/config.fish;
     "nvim".source = ./dotfiles/nvim;
   };
 
