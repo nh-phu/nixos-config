@@ -6,13 +6,14 @@ Snapshot of the Arch Linux setup before migrating to NixOS.
 
 ## 1. 200 GB `ext4` Backup Partition Plan
 
-- **Included:** `~/Games` (87G), `~/.local/share/komikku`, `~/.local/share/fish`, `~/.config` (15G), `~/Projects` (36G raw, excluding build artifacts), `~/Documents` (4.2G), `~/Downloads` (11G), `~/Music` (8.6G), `~/Videos` (4.4G), `~/Pictures` (99M), `~/Mail` (268M), `~/AppImages` (357M), `~/phu` (1.3G), `~/dotfiles` (8.2M), `~/.mozilla` (4.9G), `~/.thunderbird` (1.9G), `~/.ssh`, `~/.gnupg`, `~/.my_pwds.gpg`, `~/.aws`, and `/var/lib/bluetooth`.
-- **Skipped:** `~/media` (180G, on another partition), `~/.cache` (45G), `~/iso` (44G, listed below), `~/.var` (30G Flatpak), and the rest of `~/.local` (54G) except `komikku` and `fish`.
+- **Included:** `~/Games` (87G), `~/.local/share/komikku`, `~/.local/share/fish`, `~/.config` (15G), `~/Projects` (36G raw, excluding build artifacts), `~/Documents` (4.2G), `~/Downloads` (11G), `~/Music` (8.6G), `~/Videos` (4.4G), `~/Pictures` (99M), `~/Mail` (268M), `~/AppImages` (357M), `~/phu` (1.3G), `~/dotfiles` (8.2M), `~/.mozilla` (4.9G), `~/.cache/mozilla`, `~/.thunderbird` (1.9G), `~/.ssh`, `~/.gnupg`, `~/.my_pwds.gpg`, `~/.aws`, and `/var/lib/bluetooth`.
+- **Skipped:** `~/media` (180G, on another partition), the rest of `~/.cache` (45G) except `mozilla`, `~/iso` (44G, listed below), `~/.var` (30G Flatpak), and the rest of `~/.local` (54G) except `komikku` and `fish`.
 
 ### Copy commands (mount backup partition at `/mnt/backup`)
 
 ```bash
-sudo mkdir -p /mnt/backup/puchan/.local/share /mnt/backup/system
+sudo mkdir -p /mnt/backup/puchan/.local/share /mnt/backup/puchan/.cache /mnt/backup/system
+sudo chown -R $USER:$USER /mnt/backup/puchan
 
 rsync -avP \
   --exclude='target' \
@@ -27,6 +28,7 @@ rsync -avP \
   /mnt/backup/puchan/
 
 rsync -avP ~/.local/share/komikku ~/.local/share/fish /mnt/backup/puchan/.local/share/
+rsync -avP ~/.cache/mozilla /mnt/backup/puchan/.cache/
 
 # Dual-boot Windows Bluetooth keys
 sudo cp -a /var/lib/bluetooth /mnt/backup/system/
@@ -128,7 +130,7 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
 1. **Mount your 200 GB `ext4` backup partition** (e.g. at `/mnt/backup`) and restore your data:
    ```fish
    sudo mkdir -p /mnt/backup
-   sudo mount /dev/nvme0n1pY /mnt/backup
+   sudo mount /dev/nvme1n1pY /mnt/backup
 
    rsync -avP \
      /mnt/backup/puchan/.ssh /mnt/backup/puchan/.gnupg \
@@ -142,8 +144,9 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
      /mnt/backup/puchan/Games \
      ~/
 
-   mkdir -p ~/.local/share
+   mkdir -p ~/.local/share ~/.cache
    rsync -avP /mnt/backup/puchan/.local/share/komikku /mnt/backup/puchan/.local/share/fish ~/.local/share/
+   rsync -avP /mnt/backup/puchan/.cache/mozilla ~/.cache/
 
    # Restore ~/.config selectively (skip fish/config.fish & nvim so Home Manager doesn't conflict)
    rsync -avP --exclude='fish/config.fish' --exclude='nvim' /mnt/backup/puchan/.config/ ~/.config/
