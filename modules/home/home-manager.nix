@@ -9,7 +9,7 @@
     urlscan w3m zathura imv xdg-utils htop jq ripgrep watch
     firefox playerctl tree-sitter fzf codespell nixd nixfmt
     fastfetch gearlever
-    vscode claude-code antigravity
+    vscode claude-code antigravity-ide
 
     # CLI & system utilities (replicated from Arch)
     aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
@@ -17,7 +17,7 @@
     fclones fortune grc highlight imagemagick inotify-tools
     docker-compose lazydocker lazygit mediainfo nmap ouch p7zip pamixer poppler-utils
     qrencode rsync sl sshfs tealdeer tmux trash-cli unrar unzip
-    whois yt-dlp zip
+    whois yt-dlp zip cloudflare-warp
 
     # Dev tools, compilers & LSPs
     actionlint bash-language-server bear biber bun ccache clang
@@ -27,15 +27,16 @@
     nasm ninja nodejs pkg-config pyright python3 ruff rustup sccache
     stylua subversion tectonic texlab
     uv valgrind yaml-language-server zig
-    # jetbrains.idea-community texlive.combined.scheme-medium
+    intellij-idea texlive.combined.scheme-medium
 
     # Desktop, media, productivity & gaming
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
     ghostty gimp irssi kiwix komikku krita libreoffice localsend
     mpc mpd mpv newsboat nicotine-plus obsidian
-    picard postman proton-vpn qbittorrent qutebrowser rmpc spotify
+    picard postman qbittorrent qutebrowser rmpc spotify
     tauon thunderbird vlc zim
-    # emacs-pgtk lutris mangohud wine winetricks
+    # emacs-pgtk proton-vpn 
+    lutris mangohud wine winetricks
 
     # KDE meta equivalents (kde-graphics-meta, kde-system-meta, kde-utilities-meta + extras)
     kdePackages.ark
@@ -137,7 +138,10 @@
   programs.obs-studio = {
     enable = true;
     plugins = with pkgs.obs-studio-plugins; [
+      obs-vkcapture
       obs-pipewire-audio-capture
+      obs-gstreamer
+      obs-wayland-hotkeys
     ];
   };
 

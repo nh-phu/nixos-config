@@ -5,15 +5,15 @@
 
   # ---- System packages ----
   environment.systemPackages = with pkgs; [
-    git curl wget ripgrep fd btop pciutils usbutils
+    git curl wget ripgrep fd btop nvtopPackages.full pciutils usbutils file
     tree gnumake unzip tree-sitter gcc sbctl neovim
     p7zip btrfs-progs dosfstools exfatprogs ntfs3g gptfdisk parted gparted
     dmidecode ethtool inxi hwinfo smartmontools lshw chntpw mtools
     dnsmasq iptables net-tools wakeonlan wireguard-tools bind inetutils
     wayland-utils wev wtype wl-clipboard
     evtest brightnessctl acpi libva-utils vulkan-tools mesa-demos
-    efibootmgr
-    # qemu_full
+    efibootmgr sqlite
+    qemu_full
   ];
   fonts.packages = with pkgs; [
     noto-fonts
@@ -59,11 +59,6 @@
   boot.plymouth.enable = true;
 
   # ---- Secure Boot (Lanzaboote) ----
-  # 1. Rebuild once first to get `sbctl`, then run:
-  #      sudo sbctl create-keys
-  #      sudo sbctl enroll-keys --microsoft   # (on hardware / OVMF with Secure Boot in Setup Mode)
-  # 2. Set `systemd-boot.enable = false;` above, uncomment `boot.lanzaboote` below,
-  #    and run `sudo nixos-rebuild switch --flake .#laptop`:
   boot.lanzaboote = {
     enable = false;
     pkiBundle = "/var/lib/sbctl";
@@ -105,6 +100,10 @@
   security.rtkit.enable = true;
 
   # ---- Services ----
+  services.cloudflare-warp = {
+    enable = true;
+    openFirewall = true;
+  };
   services.openssh.enable = true;
   services.keyd = {
     enable = true;
@@ -127,17 +126,22 @@
   };
   virtualisation.docker.enable = true;
   virtualisation.libvirtd.enable = true;
-  # programs.virt-manager.enable = true;
+  programs.virt-manager.enable = true;
   programs.wireshark.enable = true;
-  # programs.steam.enable = true;
-  # programs.gamemode.enable = true;
+  programs.steam.enable = true;
+  programs.gamemode.enable = true;
   services.thermald.enable = true;
   services.fwupd.enable = true;
   services.fprintd.enable = true;
+  programs.kdeconnect.enable = true;
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
   hardware.bluetooth.enable = true;
   hardware.uinput.enable = true;
 
-  # ---- Plasma 6 + SDDM + audio + Vietnamese input ----
+  # ---- DE/WM ----
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
   security.polkit.enable = true;
