@@ -29,7 +29,6 @@
 
           modules = [
             disko.nixosModules.disko
-            ./hosts/laptop/disk.nix
             ./hosts/laptop/default.nix
             home-manager.nixosModules.home-manager
             {
