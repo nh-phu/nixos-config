@@ -22,7 +22,7 @@
 
     # Desktop & KDE apps
     ghostty chromium obsidian thunderbird discord mpv vlc
-    gimp krita libreoffice-fresh qbittorrent dbeaver-bin
+    gimp krita libreoffice qbittorrent dbeaver-bin
     postman localsend kdePackages.kdeconnect-kde
   ];
 

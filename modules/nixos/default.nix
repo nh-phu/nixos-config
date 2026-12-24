@@ -8,7 +8,6 @@
   ];
   fonts.packages = with pkgs; [
     noto-fonts
-    noto-fonts-cjk
     noto-fonts-color-emoji
     fira-code
     nerd-fonts.fira-code
