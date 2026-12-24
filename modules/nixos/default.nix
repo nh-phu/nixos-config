@@ -1,4 +1,7 @@
 { pkgs, ... }: {
+  imports = [
+    ./8hours.nix
+  ];
 
   # ---- System packages ----
   environment.systemPackages = with pkgs; [
@@ -64,6 +67,11 @@
 
   # ---- Services ----
   services.openssh.enable = true;
+  services.flatpak.enable = true;
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
   virtualisation.docker.enable = true;
   virtualisation.libvirtd.enable = true;
   hardware.bluetooth.enable = true;
