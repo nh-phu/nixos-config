@@ -40,19 +40,19 @@ let
       mesa
       libxkbcommon
       wayland
-      xorg.libX11
-      xorg.libxcb
-      xorg.xcbutil
-      xorg.xcbutilcursor
-      xorg.xcbutilimage
-      xorg.xcbutilkeysyms
-      xorg.xcbutilrenderutil
-      xorg.xcbutilwm
-      xorg.libXext
-      xorg.libXrender
-      xorg.libXi
-      xorg.libXrandr
-      xorg.libXfixes
+      libX11
+      libxcb
+      xcbutil
+      xcbutilcursor
+      xcbutilimage
+      xcbutilkeysyms
+      xcbutilrenderutil
+      xcbutilwm
+      libXext
+      libXrender
+      libXi
+      libXrandr
+      libXfixes
       polkit
     ];
 
