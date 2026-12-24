@@ -5,9 +5,25 @@
   programs.home-manager.enable = true;
 
   home.packages = with pkgs; [
-    urlscan w3m zathura imv xdg-utils htop jq ripgrep watch zathura
+    # Existing tools
+    urlscan w3m zathura imv xdg-utils htop jq ripgrep watch
     firefox playerctl tree-sitter fzf codespell nixd nixfmt
     vscode fastfetch
+
+    # CLI & dev utilities (replicated from Arch)
+    bat eza dua duf lazygit lazydocker gh tmux entr hyperfine
+    tealdeer ouch rsync sshfs nmap yt-dlp qrencode
+    bear gdb valgrind pkg-config cmake clang-tools
+
+    # Language toolchains & LSPs
+    python3 uv ruff pyright
+    rustup
+    jdk21 maven
+
+    # Desktop & KDE apps
+    ghostty chromium obsidian thunderbird discord mpv vlc
+    gimp krita libreoffice-fresh qbittorrent dbeaver-bin
+    postman localsend kdePackages.kdeconnect-kde
   ];
 
   home.sessionVariables = {
@@ -42,7 +58,7 @@
 
   home.sessionPath = [
     "$HOME/.local/bin"
-    "$CARGO_HOME//bin:$PATH"
+    "$CARGO_HOME/bin"
   ];
 
   programs.git = {
@@ -67,6 +83,19 @@
   };
 
   programs.kitty.enable = true;
+
+  services.ssh-agent.enable = true;
+  programs.ssh = {
+    enable = true;
+    extraConfig = "AddKeysToAgent yes";
+  };
+
+  programs.gpg.enable = true;
+  services.gpg-agent = {
+    enable = true;
+    pinentry.package = pkgs.pinentry-qt;
+  };
+
   programs.direnv = {
     enable = true;
     enableFishIntegration = true;

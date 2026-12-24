@@ -7,10 +7,14 @@
     # proton-vpn: check the name with `nix search nixpkgs proton`
   ];
   fonts.packages = with pkgs; [
-    noto-fonts 
+    noto-fonts
+    noto-fonts-cjk
     noto-fonts-color-emoji
     fira-code
     nerd-fonts.fira-code
+    nerd-fonts.jetbrains-mono
+    nerd-fonts.iosevka
+    nerd-fonts.hack
   ];
 
   # ---- Boot ----
@@ -47,7 +51,13 @@
     dates = "weekly";
     options = "--delete-older-than 30d";
   };
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+    ];
+  };
 
   # ---- Security ----
   security.sudo.wheelNeedsPassword = true;
@@ -58,6 +68,7 @@
   virtualisation.docker.enable = true;
   virtualisation.libvirtd.enable = true;
   hardware.bluetooth.enable = true;
+  hardware.uinput.enable = true;
 
   # ---- Plasma 6 + SDDM + audio + Vietnamese input ----
   services.desktopManager.plasma6.enable = true;
