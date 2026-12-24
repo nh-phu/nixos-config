@@ -12,9 +12,13 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, lanzaboote, ... }:
     let
       system = "x86_64-linux";
       pkgsUnstable = import nixpkgs-unstable {
@@ -29,6 +33,7 @@
 
           modules = [
             disko.nixosModules.disko
+            lanzaboote.nixosModules.lanzaboote
             ./hosts/laptop/default.nix
             home-manager.nixosModules.home-manager
             {

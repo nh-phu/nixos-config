@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, lib, ... }: {
   imports = [
     ./8hours.nix
   ];
@@ -6,7 +6,7 @@
   # ---- System packages ----
   environment.systemPackages = with pkgs; [
     git curl wget ripgrep fd btop pciutils usbutils
-    tree gnumake unzip tree-sitter gcc
+    tree gnumake unzip tree-sitter gcc sbctl
     p7zip btrfs-progs dosfstools exfatprogs ntfs3g gptfdisk parted gparted
     dmidecode ethtool inxi hwinfo smartmontools lshw chntpw mtools
     dnsmasq iptables net-tools wakeonlan wireguard-tools bind inetutils
@@ -45,6 +45,17 @@
   };
   boot.plymouth.enable = true;
 
+  # ---- Secure Boot (Lanzaboote) ----
+  # 1. Rebuild once first to get `sbctl`, then run:
+  #      sudo sbctl create-keys
+  #      sudo sbctl enroll-keys --microsoft   # (on hardware / OVMF with Secure Boot in Setup Mode)
+  # 2. Uncomment the block below and run `sudo nixos-rebuild switch --flake .#laptop`:
+  # boot.loader.systemd-boot.enable = lib.mkForce false;
+  # boot.lanzaboote = {
+  #   enable = true;
+  #   pkiBundle = "/var/lib/sbctl";
+  # };
+
   # ---- Networking ----
   networking.networkmanager.enable = true;
   networking.firewall.enable = true;
@@ -82,6 +93,11 @@
 
   # ---- Services ----
   services.openssh.enable = true;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+    fileSystems = [ "/" ];
+  };
   services.flatpak.enable = true;
   programs.appimage = {
     enable = true;
