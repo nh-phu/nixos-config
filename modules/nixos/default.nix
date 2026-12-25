@@ -15,6 +15,7 @@
     efibootmgr sqlite
     qemu_full
     lsof
+    virtiofsd
   ];
   fonts.packages = with pkgs; [
     noto-fonts
@@ -27,7 +28,6 @@
     nerd-fonts.caskaydia-mono
     nerd-fonts.noto
     nerd-fonts.symbols-only
-    iosevka
     dejavu_fonts
     liberation_ttf
     font-awesome
@@ -38,7 +38,7 @@
   boot.loader = {
     systemd-boot = {
       enable = false;
-      configurationLimit = 10;
+      configurationLimit = 5;
     };
     limine = {
       enable = true;

@@ -1,4 +1,7 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: 
+let
+  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+in {
   home.username = "puchan";
   home.homeDirectory = "/home/puchan";
   home.stateVersion = "26.11";
@@ -9,7 +12,6 @@
     urlscan w3m zathura imv xdg-utils htop jq ripgrep watch
     firefox playerctl tree-sitter fzf codespell nixd nixfmt
     fastfetch gearlever
-    vscode claude-code antigravity-ide
 
     # CLI & system utilities
     aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
@@ -22,7 +24,11 @@
     # Dev tools & global LSPs
     bash-language-server entr gh git-lfs graphviz hyperfine
     lua-language-server stylua yaml-language-server
-    intellij-idea
+    intellij-idea vscode
+    agents.claude-code
+    agents.claude-desktop
+    agents.antigravity-cli
+    antigravity-ide-fhs
 
     # Desktop, media, productivity & gaming
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
@@ -134,6 +140,7 @@
   programs.obs-studio = {
     enable = true;
     plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
       obs-backgroundremoval
       obs-vkcapture
       obs-pipewire-audio-capture
@@ -260,7 +267,6 @@
       alternative_order text/plain text/html text/*
     '';
   };
-  xdg.configFile."neomutt/mailcap".source = ./dotfiles/neomutt/mailcap;
 
   programs.mbsync.enable = true;
 
@@ -363,7 +369,7 @@
           extraConfig.account.AuthMechs = "PLAIN";
         };
         neomutt = {
-          enable = true;
+          enable = false;
           extraMailboxes = [
             "[Gmail].All Mail"
             "[Gmail].Important"

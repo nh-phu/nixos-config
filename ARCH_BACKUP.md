@@ -107,10 +107,10 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
    nix-shell -p git --run "git clone <your-nixos-config-url> /tmp/nixos-config"
    cd /tmp/nixos-config
 
-   nixos-generate-config --root /mnt --show-hardware-config > hosts/laptop/hardware-configuration.nix
+   nixos-generate-config --root /mnt --show-hardware-config > hosts/vegapunk/hardware-configuration.nix
    ```
-   - Edit `hosts/laptop/hardware-configuration.nix` to add `"compress=zstd" "noatime"` to the Btrfs subvolume `options`.
-   - Edit `hosts/laptop/default.nix`: set `networking.hostName = "laptop";` (or your preferred name).
+   - Edit `hosts/vegapunk/hardware-configuration.nix` to add `"compress=zstd" "noatime"` to the Btrfs subvolume `options`.
+   - Edit `hosts/vegapunk/default.nix`: set `networking.hostName = "vegapunk";` (or your preferred name).
    - Edit `modules/nixos/default.nix`:
      - Uncomment the **NVIDIA PRIME offload** block (verify `intelBusId` / `nvidiaBusId` from Phase 1).
      - Keep `systemd-boot.enable = true;` and `lanzaboote` **commented out** for this first boot.
@@ -118,7 +118,7 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
 5. **Install NixOS & set your user password:**
    ```bash
    git add -A
-   sudo nixos-install --flake .#laptop
+   sudo nixos-install --flake .#vegapunk
    sudo nixos-enter --root /mnt -c 'passwd puchan'
    sudo reboot
    ```
@@ -182,7 +182,7 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
    - In `modules/nixos/default.nix`, set `boot.loader.systemd-boot.enable = false;` and uncomment `boot.lanzaboote`.
    - Rebuild & verify:
      ```fish
-     sudo nixos-rebuild switch --flake ~/Projects/nixos-config#laptop
+     sudo nixos-rebuild switch --flake ~/Projects/nixos-config#vegapunk
      sudo sbctl verify
      ```
    - Reboot into BIOS and enable **Secure Boot**.

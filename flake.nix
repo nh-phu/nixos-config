@@ -15,20 +15,21 @@
       url = "github:nix-community/lanzaboote";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
-  outputs = { self, nixpkgs, home-manager, disko, lanzaboote, ... }:
+  outputs = { self, nixpkgs, home-manager, disko, lanzaboote, llm-agents, ... }@inputs:
     let
       system = "x86_64-linux";
     in {
       nixosConfigurations = {
-        laptop = nixpkgs.lib.nixosSystem {
+        vegapunk = nixpkgs.lib.nixosSystem {
           inherit system;
-
+          specialArgs = { inherit inputs; };
           modules = [
+            ./hosts/vegapunk/configuration.nix
             disko.nixosModules.disko
             lanzaboote.nixosModules.lanzaboote
-            ./hosts/laptop/configuration.nix
             home-manager.nixosModules.home-manager
             {
               home-manager = {
