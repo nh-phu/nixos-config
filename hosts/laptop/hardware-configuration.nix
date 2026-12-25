@@ -16,31 +16,31 @@
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
-      options = [ "subvol=@" "compress=zstd" "noatime" ];
+      options = [ "subvol=@" ];
     };
 
   fileSystems."/var/log" =
     { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
-      options = [ "subvol=@log" "compress=zstd" "noatime" ];
+      options = [ "subvol=@log" ];
     };
 
   fileSystems."/nix" =
     { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
-      options = [ "subvol=@nix" "compress=zstd" "noatime" ];
+      options = [ "subvol=@nix" ];
     };
 
   fileSystems."/home" =
     { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
-      options = [ "subvol=@home" "compress=zstd" "noatime" ];
+      options = [ "subvol=@home" ];
     };
 
   fileSystems."/swap" =
     { device = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
       fsType = "btrfs";
-      options = [ "subvol=@swap" "noatime" ];
+      options = [ "subvol=@swap" ];
     };
 
   fileSystems."/boot" =
@@ -49,7 +49,10 @@
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  swapDevices = [ { device = "/swap/swapfile"; } ];
+  swapDevices = [{ 
+    device = "/swap/swapfile";
+    size = 16*1024;
+  }];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

@@ -1,5 +1,5 @@
 {
-  description = "puchan's NixOS config (nixos-unstable)";
+  description = "puchan's NixOS config";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
