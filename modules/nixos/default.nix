@@ -5,7 +5,7 @@
 
   # ---- System packages ----
   environment.systemPackages = with pkgs; [
-    git curl wget ripgrep fd btop nvtopPackages.full pciutils usbutils file
+    git curl wget ripgrep fd btop nvtop pciutils usbutils file
     tree gnumake unzip tree-sitter gcc sbctl neovim
     p7zip btrfs-progs dosfstools exfatprogs ntfs3g gptfdisk parted gparted
     dmidecode ethtool inxi hwinfo smartmontools lshw chntpw mtools
@@ -187,8 +187,8 @@
       offload.enable = true;
       offload.enableOffloadCmd = true;
       # Verify with: lspci | grep -E "VGA|3D"
-      intelBusId = "PCI:0:2:0";
-      nvidiaBusId = "PCI:1:0:0";
+      intelBusId = "PCI:0@0:2:0";
+      nvidiaBusId = "PCI:1@0:0:0";
     };
   };
 }

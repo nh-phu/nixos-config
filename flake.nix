@@ -1,11 +1,10 @@
 {
-  description = "puchan's NixOS config (26.11 stable)";
+  description = "puchan's NixOS config (nixos-unstable)";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
@@ -18,18 +17,13 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, disko, lanzaboote, ... }:
+  outputs = { self, nixpkgs, home-manager, disko, lanzaboote, ... }:
     let
       system = "x86_64-linux";
-      pkgsUnstable = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
-      };
     in {
       nixosConfigurations = {
         laptop = nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit pkgsUnstable; };
 
           modules = [
             disko.nixosModules.disko
@@ -41,7 +35,6 @@
                 useGlobalPkgs = true;
                 useUserPackages = true;
                 backupFileExtension = "backup";
-                extraSpecialArgs = { inherit pkgsUnstable; };
                 users.puchan = import ./modules/home/home-manager.nix;
               };
             }

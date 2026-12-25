@@ -31,14 +31,14 @@ vim.opt.colorcolumn = "80"
 -- vim.opt.clipboard = "unnamedplus" -- system clipboard
 
 -- Highlight on yank
--- vim.api.nvim_create_autocmd({"TextYankPost", "TextPutPost"}, {
---   callback = function()
---     vim.hl.hl_op {
---       highgroup = "Visual",
---       timeout = 300,
---     }
---   end,
--- })
+vim.api.nvim_create_autocmd({"TextYankPost", "TextPutPost"}, {
+  callback = function()
+    vim.hl.hl_op {
+      highgroup = "Visual",
+      timeout = 300,
+    }
+  end,
+})
 
 require("vim._core.ui2").enable {}
 vim.cmd.packadd("nvim.undotree")
