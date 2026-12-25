@@ -19,15 +19,10 @@
     qrencode rsync sl sshfs tmux trash-cli unrar unzip
     whois yt-dlp zip cloudflare-warp
 
-    # Dev tools, compilers & LSPs
-    actionlint bash-language-server bear bun ccache clang
-    clang-tools cmake cppcheck cscope ctags doxygen entr gdb gh
-    git-lfs go gopls graphviz hyperfine jdk21
-    llvm lua-language-server luarocks maven mercurial meson mold
-    nasm ninja nodejs pkg-config pyright python3 ruff rustup sccache
-    stylua subversion tectonic texlab
-    uv valgrind yaml-language-server zig
-    intellij-idea texliveFull
+    # Dev tools & global LSPs
+    bash-language-server entr gh git-lfs graphviz hyperfine
+    lua-language-server stylua yaml-language-server
+    intellij-idea
 
     # Desktop, media, productivity & gaming
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
@@ -209,69 +204,189 @@
 
   programs.neomutt = {
     enable = true;
-    extraConfig = builtins.readFile ./dotfiles/neomutt/neomuttrc;
+    sidebar.enable = true;
+    sort = "threads";
+    checkStatsInterval = 60;
+    settings = {
+      edit_headers = "yes";
+      send_charset = "us-ascii:utf-8";
+      charset = "UTF-8";
+      sort_aux = "reverse-last-date-received";
+      mailcap_path = "~/.config/neomutt/mailcap";
+      attach_save_dir = "~/Downloads";
+      pager_stop = "yes";
+      mail_check = "60";
+      timeout = "60";
+      ssl_force_tls = "yes";
+    };
+    macros = [
+      {
+        map = [ "index" "pager" ];
+        key = "\\cb";
+        action = "<pipe-message> urlscan<Enter>";
+      }
+      {
+        map = [ "attach" "compose" ];
+        key = "\\cb";
+        action = "<pipe-entry> urlscan<Enter>";
+      }
+    ];
+    binds = [
+      { map = [ "index" ]; key = "g"; action = "noop"; }
+      { map = [ "index" ]; key = "gg"; action = "first-entry"; }
+      { map = [ "index" ]; key = "G"; action = "last-entry"; }
+      { map = [ "index" ]; key = "j"; action = "next-entry"; }
+      { map = [ "index" ]; key = "k"; action = "previous-entry"; }
+      { map = [ "index" ]; key = "\\Cj"; action = "sidebar-next"; }
+      { map = [ "index" ]; key = "\\Ck"; action = "sidebar-prev"; }
+      { map = [ "index" ]; key = "\\Co"; action = "sidebar-open"; }
+      { map = [ "pager" ]; key = "j"; action = "next-line"; }
+      { map = [ "pager" ]; key = "k"; action = "previous-line"; }
+      { map = [ "pager" ]; key = "\\Cn"; action = "next-entry"; }
+      { map = [ "pager" ]; key = "\\Cp"; action = "previous-entry"; }
+      { map = [ "pager" "browser" ]; key = "gg"; action = "top-page"; }
+      { map = [ "pager" "browser" ]; key = "G"; action = "bottom-page"; }
+      { map = [ "pager" "browser" ]; key = "\\Cd"; action = "half-down"; }
+      { map = [ "pager" "browser" ]; key = "\\Cu"; action = "half-up"; }
+      { map = [ "editor" ]; key = "<Tab>"; action = "complete-query"; }
+      { map = [ "editor" ]; key = "^T"; action = "complete"; }
+      { map = [ "index" "pager" ]; key = "B"; action = "sidebar-toggle-visible"; }
+    ];
+    extraConfig = ''
+      set index_format = "%4C %Z %{%d/%m/%Y} %-15.15L (%?l?%4l&%4c?) %s"
+      auto_view text/html
+      alternative_order text/plain text/html text/*
+    '';
   };
   xdg.configFile."neomutt/mailcap".source = ./dotfiles/neomutt/mailcap;
 
-  programs.mbsync = {
-    enable = true;
-    extraConfig = builtins.readFile ./dotfiles/mbsync/isyncrc;
-  };
+  programs.mbsync.enable = true;
 
   programs.msmtp = {
     enable = true;
   };
   accounts.email = {
-      maildirBasePath = "Mail";
+    maildirBasePath = "Mail";
 
-      accounts = {
-        gmail = {
-          primary = true;
-          address = "nguynhaiphu@gmail.com";
-          userName = "nguynhaiphu";
-          realName = "Nguyen Hai Phu";
-          passwordCommand = "${pkgs.gnupg}/bin/gpg --no-tty -q -d ~/Mail/phu/pass.gpg";
-
-          smtp = {
-            host = "smtp.gmail.com";
-            port = 587;
-            tls = {
-              enable = true;
-              useStartTls = true;
-            };
-          };
-
-          msmtp = {
+    accounts = {
+      gmail = {
+        primary = true;
+        address = "nguynhaiphu@gmail.com";
+        userName = "nguynhaiphu@gmail.com";
+        realName = "Nguyen Hai Phu";
+        passwordCommand = "${pkgs.gnupg}/bin/gpg --no-tty -q -d ~/Mail/phu/pass.gpg";
+        maildir.path = "phu";
+        folders = {
+          inbox = "Inbox";
+          drafts = "[Gmail].Drafts";
+          sent = "[Gmail].Sent Mail";
+          trash = "[Gmail].Trash";
+        };
+        imap = {
+          host = "imap.gmail.com";
+          port = 993;
+          tls.enable = true;
+        };
+        mbsync = {
+          enable = true;
+          create = "both";
+          expunge = "both";
+          patterns = [ "*" ];
+          flatten = ".";
+          subFolders = "Verbatim";
+          extraConfig.account.AuthMechs = "PLAIN";
+        };
+        neomutt = {
+          enable = true;
+          extraMailboxes = [
+            "[Gmail].All Mail"
+            "[Gmail].Important"
+            "[Gmail].Starred"
+            "[Gmail].Sent Mail"
+            "[Gmail].Drafts"
+            "[Gmail].Trash"
+            "github"
+            "Kernel"
+            "School"
+            "School.USTH"
+            "Français"
+            "Issue"
+            "Bill"
+            "Oldie"
+            "[Gmail].Spam"
+          ];
+        };
+        smtp = {
+          host = "smtp.gmail.com";
+          port = 587;
+          tls = {
             enable = true;
-            extraConfig = {
-              auth = "on";
-              tls_trust_file = "/etc/ssl/certs/ca-certificates.crt";
-              logfile = "~/.msmtp.log";
-            };
+            useStartTls = true;
           };
         };
-
-        workmail = {
-          address = "nguyenhaiphu06@gmail.com";
-          userName = "nguyenhaiphu06";
-          realName = "Nguyen Hai Phu";
-          passwordCommand = "${pkgs.gnupg}/bin/gpg --no-tty -q -d ~/Mail/phu06/.pass06.gpg";
-
-          smtp = {
-            host = "smtp.gmail.com";
-            port = 587;
-            tls = {
-              enable = true;
-              useStartTls = true;
-            };
+        msmtp = {
+          enable = true;
+          extraConfig = {
+            auth = "on";
+            tls_trust_file = "/etc/ssl/certs/ca-certificates.crt";
+            logfile = "~/.msmtp.log";
           };
+        };
+      };
 
-          msmtp = {
+      workmail = {
+        address = "nguyenhaiphu06@gmail.com";
+        userName = "nguyenhaiphu06@gmail.com";
+        realName = "Nguyen Hai Phu";
+        passwordCommand = "${pkgs.gnupg}/bin/gpg --no-tty -q -d ~/Mail/phu06/.pass06.gpg";
+        maildir.path = "phu06";
+        folders = {
+          inbox = "Inbox";
+          drafts = "[Gmail].Drafts";
+          sent = "[Gmail].Sent Mail";
+          trash = "[Gmail].Trash";
+        };
+        imap = {
+          host = "imap.gmail.com";
+          port = 993;
+          tls.enable = true;
+        };
+        mbsync = {
+          enable = true;
+          create = "both";
+          expunge = "both";
+          patterns = [ "*" ];
+          flatten = ".";
+          subFolders = "Verbatim";
+          extraConfig.account.AuthMechs = "PLAIN";
+        };
+        neomutt = {
+          enable = true;
+          extraMailboxes = [
+            "[Gmail].All Mail"
+            "[Gmail].Important"
+            "[Gmail].Starred"
+            "[Gmail].Sent Mail"
+            "[Gmail].Drafts"
+            "[Gmail].Trash"
+            "Employ"
+            "[Gmail].Spam"
+          ];
+        };
+        smtp = {
+          host = "smtp.gmail.com";
+          port = 587;
+          tls = {
             enable = true;
-            extraConfig = {
-              auth = "on";
-              tls_trust_file = "/etc/ssl/certs/ca-certificates.crt";
-              logfile = "~/.msmtp.log";
+            useStartTls = true;
+          };
+        };
+        msmtp = {
+          enable = true;
+          extraConfig = {
+            auth = "on";
+            tls_trust_file = "/etc/ssl/certs/ca-certificates.crt";
+            logfile = "~/.msmtp.log";
           };
         };
       };
