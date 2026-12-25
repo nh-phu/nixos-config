@@ -34,7 +34,7 @@
     ghostty gimp irssi kiwix komikku krita libreoffice localsend
     mpc mpd mpv newsboat nicotine-plus obsidian
     picard bruno bruno-cli qbittorrent qutebrowser rmpc spotify
-    tauon thunderbird vlc zim
+    tauon thunderbird vlc zim calibre
     # emacs-pgtk proton-vpn 
     lutris mangohud wine winetricks
 
@@ -139,6 +139,7 @@
   programs.obs-studio = {
     enable = true;
     plugins = with pkgs.obs-studio-plugins; [
+      obs-backgroundremoval
       obs-vkcapture
       obs-pipewire-audio-capture
       obs-gstreamer
@@ -150,10 +151,6 @@
     enable = true;
     enableAutoUpdates = true; 
     settings = {
-      display = {
-        compact = false;
-        use_pager = true;
-      };
       updates = {
         auto_update = true;
         auto_update_interval_hours = 720;

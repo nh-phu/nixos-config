@@ -89,15 +89,15 @@ in {
     };
   };
 
-  systemd.user.services."8hours" = {
-    description = "8hours desktop app";
-    wantedBy = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    serviceConfig = {
-      ExecStart = "${eighthours}/bin/8hours --background";
-      Restart = "on-failure";
-      RestartSec = 5;
-    };
-  };
+  # systemd.user.services."8hours" = {
+  #   description = "8hours desktop app";
+  #   wantedBy = [ "graphical-session.target" ];
+  #   after = [ "graphical-session.target" ];
+  #   partOf = [ "graphical-session.target" ];
+  #   serviceConfig = {
+  #     ExecStart = "${eighthours}/bin/8hours --background";
+  #     Restart = "on-failure";
+  #     RestartSec = 5;
+  #   };
+  # };
 }
