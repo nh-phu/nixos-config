@@ -192,7 +192,9 @@
   };
 
   xdg.configFile = {
-    "nvim".source = ./dotfiles/nvim;
+    "nvim/init.lua".source = ./dotfiles/nvim/init.lua;
+    "nvim/ftplugin".source = ./dotfiles/nvim/ftplugin;
+    "nvim/stylua.toml".source = ./dotfiles/nvim/stylua.toml;
   };
 
   programs.neovim = {

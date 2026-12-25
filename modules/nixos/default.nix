@@ -14,6 +14,7 @@
     evtest brightnessctl acpi libva-utils vulkan-tools mesa-demos
     efibootmgr sqlite
     qemu_full
+    lsof
   ];
   fonts.packages = with pkgs; [
     noto-fonts
@@ -120,6 +121,8 @@
   # ---- Security ----
   security.sudo.wheelNeedsPassword = true;
   security.rtkit.enable = true;
+  security.polkit.enable = true;
+  security.polkit.enablePkexecWrapper = true;
 
   # ---- Services ----
   services.cloudflare-warp = {
@@ -180,8 +183,7 @@
   # ---- DE/WM ----
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
-  security.polkit.enable = true;
-  security.polkit.enablePkexecWrapper = true; # GUI apps elevate via pkexec; off by default since nixpkgs 26.11
+  services.displayManager.defaultSession = "plasma";
   services.pipewire = {
     enable = true;
     alsa.enable = true;

@@ -84,6 +84,9 @@ vim.api.nvim_create_autocmd("FileType", {
 local hooks = function(ev)
   local name, kind = ev.data.spec.name, ev.data.kind
   if kind == "install" or kind == "update" then
+    if name == "telescope-fzf-native.nvim" then
+      vim.system({ "make" }, { cwd = ev.data.path }):wait()
+    end
     if name == "nvim-treesitter" then
       if not ev.data.active then
         vim.pack.packadd("nvim-treesitter")
@@ -105,6 +108,7 @@ vim.pack.add {
 
   { src = "https://github.com/nvim-telescope/telescope.nvim" },
   { src = "https://github.com/BurntSushi/ripgrep" },                       -- dependency
+  { src = "https://github.com/nvim-telescope/telescope-fzf-native.nvim" }, -- dependency
   { src = "https://github.com/nvim-telescope/telescope-ui-select.nvim" },  -- dependency
 
   { src = "https://github.com/nvim-tree/nvim-web-devicons" }, -- dependency
@@ -338,6 +342,7 @@ vim.api.nvim_create_autocmd("FileType", {
 local telescope = require("telescope")
 local telescope_builtin = require("telescope.builtin")
 telescope.setup()
+telescope.load_extension("fzf")
 telescope.load_extension("ui-select")
 
 -- File navigation
