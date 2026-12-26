@@ -43,7 +43,7 @@
     limine = {
       enable = true;
       efiSupport = true;
-      maxGenerations = 10;
+      maxGenerations = 5;
       secureBoot.enable = true;
 
       extraEntries = ''
@@ -162,6 +162,10 @@
   programs.appimage = {
     enable = true;
     binfmt = true;
+    package = pkgs.appimage-run.override {
+      extraPkgs = pkgs: [ pkgs.icu ];
+    }
+    ;
   };
   virtualisation.docker.enable = true;
   virtualisation.libvirtd.enable = true;
@@ -216,6 +220,7 @@
   };
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
+    branch = "latest";
     open = true;
     modesetting.enable = true;
     powerManagement.enable = true;

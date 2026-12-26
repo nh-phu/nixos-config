@@ -25,13 +25,13 @@
       nixosConfigurations = {
         vegapunk = nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/vegapunk/configuration.nix
             disko.nixosModules.disko
             lanzaboote.nixosModules.lanzaboote
             home-manager.nixosModules.home-manager
             {
+              nixpkgs.overlays = [ llm-agents.overlays.shared-nixpkgs ];
               home-manager = {
                 useGlobalPkgs = true;
                 useUserPackages = true;

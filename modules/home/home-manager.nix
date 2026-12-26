@@ -1,7 +1,4 @@
-{ pkgs, inputs, ... }: 
-let
-  agents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
-in {
+{ pkgs, ... }: {
   home.username = "puchan";
   home.homeDirectory = "/home/puchan";
   home.stateVersion = "26.11";
@@ -10,8 +7,8 @@ in {
   home.packages = with pkgs; [
     # Existing tools
     urlscan w3m zathura imv xdg-utils htop jq ripgrep watch
-    firefox playerctl tree-sitter fzf codespell nixd nixfmt
-    fastfetch gearlever
+    firefox playerctl
+    fastfetch
 
     # CLI & system utilities
     aspell aspellDicts.en awscli2 bat bc bluetui cava chafa cliphist
@@ -22,13 +19,13 @@ in {
     whois yt-dlp zip cloudflare-warp
 
     # Dev tools & global LSPs
-    bash-language-server entr gh git-lfs graphviz hyperfine
+    bash-language-server entr gh git-lfs graphviz hyperfine fzf
     lua-language-server stylua yaml-language-server
+    tree-sitter codespell nixd nixfmt
     intellij-idea vscode
-    agents.claude-code
-    agents.claude-desktop
-    agents.antigravity-cli
-    antigravity-ide-fhs
+    llm-agents.claude-code
+    llm-agents.claude-desktop
+    llm-agents.antigravity-cli
 
     # Desktop, media, productivity & gaming
     ani-cli calcurse chromium dbeaver-bin discord easyeffects
@@ -269,6 +266,10 @@ in {
   };
 
   programs.mbsync.enable = true;
+  services.mbsync = {
+    enable = true;
+    frequency = "*:0/30";
+  };
 
   programs.msmtp = {
     enable = true;
