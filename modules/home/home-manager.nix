@@ -101,6 +101,7 @@
     SSH_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
     GIT_ASKPASS = "${pkgs.kdePackages.ksshaskpass}/bin/ksshaskpass";
     SSH_ASKPASS_REQUIRE = "prefer";
+    DOCKER_HOST="unix://$XDG_RUNTIME_DIR/podman/podman.sock";
   };
 
   home.sessionPath = [
@@ -134,6 +135,20 @@
     interactiveShellInit = builtins.readFile ./dotfiles/fish/config.fish;
   };
 
+  programs.ghostty = {
+    enable = true;
+    enableBashIntegration = true;
+    enableFishIntegration = true;
+    settings = {
+      font-family = "FiraCode Nerd Font";
+      font-feature = "-calt, -liga, -dlig";
+      font-size = 12;
+      window-decoration="client";
+      keybind = "ctrl+enter=unbind";
+      quit-after-last-window-closed = "true";
+      quit-after-last-window-closed-delay = "5m";
+    };
+  };
   programs.obs-studio = {
     enable = true;
     plugins = with pkgs.obs-studio-plugins; [
@@ -204,6 +219,7 @@
     "nvim/init.lua".source = ./dotfiles/nvim/init.lua;
     "nvim/ftplugin".source = ./dotfiles/nvim/ftplugin;
     "nvim/stylua.toml".source = ./dotfiles/nvim/stylua.toml;
+    "neomutt/mailcap".source = ./dotfiles/neomutt/mailcap;
   };
 
   programs.neovim = {

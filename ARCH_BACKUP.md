@@ -110,7 +110,7 @@ sudo cp -a /var/lib/bluetooth /mnt/backup/system/
    nixos-generate-config --root /mnt --show-hardware-config > hosts/vegapunk/hardware-configuration.nix
    ```
    - Edit `hosts/vegapunk/hardware-configuration.nix` to add `"compress=zstd" "noatime"` to the Btrfs subvolume `options`.
-   - Edit `hosts/vegapunk/default.nix`: set `networking.hostName = "vegapunk";` (or your preferred name).
+   - Edit `hosts/vegapunk/configuration.nix`: set `networking.hostName = "vegapunk";` (or your preferred name).
    - Edit `modules/nixos/default.nix`:
      - Uncomment the **NVIDIA PRIME offload** block (verify `intelBusId` / `nvidiaBusId` from Phase 1).
      - Keep `systemd-boot.enable = true;` and `lanzaboote` **commented out** for this first boot.

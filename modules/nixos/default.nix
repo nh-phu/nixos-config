@@ -18,6 +18,7 @@
     lsof
     virtiofsd
     firefox
+    wireshark
   ];
   fonts.packages = with pkgs; [
     noto-fonts
@@ -106,7 +107,7 @@
   users.users.puchan = {
     isNormalUser = true;
     shell = pkgs.fish;
-    extraGroups = [ "wheel" "networkmanager" "docker" "libvirtd" "video" ];
+    extraGroups = [ "wheel" "networkmanager" "docker" "libvirtd" "video" "wireshark"];
   };
 
   # ---- Nix ----
@@ -144,7 +145,17 @@
     enable = true;
     openFirewall = true;
   };
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    openFirewall = true;
+    settings = {
+      UseDns = true;
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    }
+    ;
+  };
   services.keyd = {
     enable = true;
     keyboards.default = {
