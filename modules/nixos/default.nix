@@ -1,6 +1,7 @@
 { pkgs, lib, ... }: {
   imports = [
     ./8hours.nix
+    ./sway-desktop.nix
   ];
 
   # ---- System packages ----
@@ -16,6 +17,7 @@
     qemu_full
     lsof
     virtiofsd
+    firefox
   ];
   fonts.packages = with pkgs; [
     noto-fonts
@@ -131,6 +133,11 @@
   security.rtkit.enable = true;
   security.polkit.enable = true;
   security.polkit.enablePkexecWrapper = true;
+  security.pam.services = {
+    swaylock.kwallet.enable = true;
+    plasmalogin.kwallet.enable = true;
+    login.kwallet.enable = true;
+  };
 
   # ---- Services ----
   services.cloudflare-warp = {

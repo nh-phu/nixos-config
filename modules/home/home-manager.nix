@@ -183,7 +183,12 @@
     };
   };
 
-  programs.gpg.enable = true;
+  programs.gpg = {
+    enable = true;
+    settings = {
+      default-key = "9620DA1A1BB05103";
+    };
+  };
   services.gpg-agent = {
     enable = true;
     pinentry.package = pkgs.pinentry-qt;
