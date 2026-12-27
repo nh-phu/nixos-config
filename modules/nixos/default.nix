@@ -55,9 +55,16 @@
     timeout = 10;
     efi.canTouchEfiVariables = true;
   };
-  boot.resumeDevice = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
-  boot.kernelParams = [ "resume_offset=533760" ];
-  boot.plymouth.enable = true;
+  boot = {
+    resumeDevice = "/dev/disk/by-uuid/c24b4ce3-d2d4-4d0c-bb28-d31f29dfa40f";
+    kernelParams = [ 
+    "resume_offset=533760"
+    "quiet"
+    "splash"
+    "loglevel=3"
+    ];
+    plymouth.enable = true;
+  };
 
   # ---- Secure Boot (Lanzaboote) ----
   boot.lanzaboote = {
@@ -75,12 +82,13 @@
   networking.networkmanager = {
     enable = true;
     dns = "systemd-resolved";
+    wifi.macAddress = "stable";
   };
 
   services.resolved = {
     enable = true;
     settings.Resolve = {
-      DNSSEC = "false";
+      DNSSEC = "allow-downgrade";
       DNSOverTLS = "opportunistic";
       Domains = [ "~." ];
       FallbackDNS = [
@@ -167,8 +175,15 @@
     }
     ;
   };
-  virtualisation.docker.enable = true;
-  virtualisation.libvirtd.enable = true;
+  virtualisation = {
+    docker.enable = false;
+    podman = {
+      enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings = { dns_enabled = true; };
+    };
+    libvirtd.enable = true;
+  };
   programs.virt-manager.enable = true;
   programs.wireshark.enable = true;
   programs.steam.enable = true;
